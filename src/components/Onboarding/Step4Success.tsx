@@ -8,7 +8,7 @@ const Step4Success: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <Box>
+    <Box mt={8}>
       <Typography variant="h4">Success!</Typography>
       <Typography mt={2}>You have completed the onboarding process.</Typography>
       <Typography mt={2}>Name: {onboarding.profile.name}</Typography>

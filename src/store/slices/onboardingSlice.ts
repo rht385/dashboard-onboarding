@@ -9,7 +9,7 @@ export type Profile = {
 export type Payment = { cardNumber: string; expiry: string; cvv: string };
 
 interface OnboardingState {
-  step: string;
+  step: number;
   completed: boolean;
   profile: Profile;
   songs: string[];
@@ -17,7 +17,7 @@ interface OnboardingState {
 }
 
 const initialState: OnboardingState = {
-  step: 'profile',
+  step: 1,
   completed: false,
   profile: { name: "", age: "", email: "" },
   songs: [""],
@@ -28,7 +28,7 @@ const onboardingSlice = createSlice({
   name: "onboarding",
   initialState,
   reducers: {
-    setStep(state, action: PayloadAction<string>) {
+    setStep(state, action: PayloadAction<number>) {
       state.step = action.payload;
     },
     updateProfile(state, action: PayloadAction<Profile>) {
@@ -42,7 +42,7 @@ const onboardingSlice = createSlice({
     },
     completeOnboarding(state) {
       state.completed = true;
-      state.step = 'sucess';
+      state.step = 4;
     },
     resetOnboarding(state) {
       Object.assign(state, initialState);

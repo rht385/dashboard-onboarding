@@ -1,4 +1,4 @@
-import {type RootState } from "../store";
+import { type RootState } from "../store";
 
 const KEY = "onboarding_app_state_v1";
 

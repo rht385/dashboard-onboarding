@@ -5,20 +5,20 @@ import { useAppDispatch, useAppSelector } from "../../hooks";
 import { updateSongs, setStep } from "../../store/slices/onboardingSlice";
 import { useNavigate } from "react-router-dom";
 
-const Step2Songs: React.FC = () => {
+const Step2Songs = () => {
   const dispatch = useAppDispatch();
   const songs = useAppSelector((s: any) => s.onboarding.songs);
   const navigate = useNavigate();
 
   return (
-    <Box>
+    <Box mt={8}>
       <Typography variant="h6">Step 2 — Favorite Songs</Typography>
       <Formik
         initialValues={{ songs }}
         onSubmit={(values) => {
           dispatch(updateSongs(values.songs.filter(Boolean)));
-          dispatch(setStep('payment'));
-          navigate("/onboarding/add-songs");
+          dispatch(setStep(3));
+          navigate("/onboarding/payment");
         }}
       >
         {({ values }) => (
@@ -54,7 +54,7 @@ const Step2Songs: React.FC = () => {
               <Button
                 variant="outlined"
                 onClick={() => {
-                  dispatch(setStep('profile'));
+                  dispatch(setStep(1));
                   navigate("/onboarding/profile");
                 }}
               >

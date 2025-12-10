@@ -17,7 +17,7 @@ const Login: React.FC = () => {
     e.preventDefault();
     if (username === VALID.username && password === VALID.password) {
       dispatch(login({ username }));
-      navigate("/onboarding");
+      navigate("/onboarding/success");
     } else {
       setError("Invalid credentials");
     }

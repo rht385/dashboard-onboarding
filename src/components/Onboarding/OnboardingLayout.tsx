@@ -6,6 +6,7 @@ import Step1Profile from "./Step1Profile";
 import Step2Songs from "./Step2Songs";
 import Step3Payment from "./Step3Payment";
 import Step4Success from "./Step4Success";
+import Home from "../Home";
 
 const OnboardingLayout: React.FC = () => {
   const onboarding = useAppSelector((s: any) => s.onboarding);
@@ -13,7 +14,15 @@ const OnboardingLayout: React.FC = () => {
 
   React.useEffect(() => {
     // Resume to saved step
-    navigate(`/onboarding/${onboarding.step}`);
+    const path =
+      onboarding.step === 1
+        ? "profile"
+        : onboarding.step === 2
+        ? "add-songs"
+        : onboarding.step === 3
+        ? "payment"
+        : "home";
+    navigate(`/onboarding/${path}`);
   }, []);
 
   return (
@@ -23,8 +32,8 @@ const OnboardingLayout: React.FC = () => {
           <Route path="/profile" element={<Step1Profile />} />
           <Route path="/add-songs" element={<Step2Songs />} />
           <Route path="/payment" element={<Step3Payment />} />
-          <Route path="/home" element={<Step4Success />} />
-          <Route path="/*" element={<Step1Profile />} />
+          <Route path="/success" element={<Step4Success />} />
+          <Route path="/home" element={<Home/>} />
         </Routes>
       </Box>
     </Container>
